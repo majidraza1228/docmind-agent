@@ -86,6 +86,7 @@ docker-compose.yml
 | File | What it covers |
 |---|---|
 | [MANAGED_AGENTS.md](./MANAGED_AGENTS.md) | How Anthropic Managed Agents work in this solution — Agent vs Session vs Events, the agentic loop, MCP integration, and why Managed Agents were chosen over the raw Messages API |
+| [BOTO3_VS_MANAGED_AGENTS.md](./BOTO3_VS_MANAGED_AGENTS.md) | Architectural comparison — what you lose by using boto3/Bedrock instead of Managed Agents: manual tool loop, no Files API, no session isolation, no MCP, model availability lag |
 | [REQUIREMENTS.md](./REQUIREMENTS.md) | Full architecture, tech stack rationale, API contracts, SSE event schema, Managed Agent patterns and anti-patterns |
 | [CLAUDE.md](./CLAUDE.md) | Instructions for AI coding agents — key invariants, file map, coding standards, testing checklist, protected paths |
 | [CONTEXT.md](./CONTEXT.md) | Live project state — current sprint status, known issues, next steps for the human |
