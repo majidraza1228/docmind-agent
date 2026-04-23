@@ -28,7 +28,7 @@ def main() -> None:
     else:
         print("Creating environment...")
         env = client.beta.environments.create(
-            name="docmind-env",
+            name="docmind-agent-env",
             config={
                 "type": "cloud",
                 "networking": {"type": "unrestricted"},
@@ -45,7 +45,7 @@ def main() -> None:
         print("Creating agent...")
         mcp_server_url = os.environ.get("MCP_SERVER_URL", "http://localhost:9000/sse")
         agent = client.beta.agents.create(
-            name="DocMind Summarizer",
+            name="DocMind-Agent Summarizer",
             model="claude-opus-4-7",
             system=(
                 "You are a precise document summarization specialist. "

@@ -45,7 +45,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="DocMind", lifespan=lifespan)
+app = FastAPI(title="DocMind-Agent", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
