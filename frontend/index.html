@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocMind — AI Document Summarizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>DocMind</h1>
+    <p>Upload a document. Get a structured summary powered by Claude Opus 4.7.</p>
+  </header>
+
+  <div class="card">
+    <div class="drop-zone" id="drop-zone">
+      <div class="icon">📄</div>
+      <p>Drag &amp; drop a file here, or <span>click to browse</span></p>
+      <p style="margin-top:6px;font-size:12px">PDF, TXT, DOCX — up to 50 MB</p>
+      <input type="file" id="file-input" accept=".pdf,.txt,.docx" />
+    </div>
+
+    <div class="file-info" id="file-info">
+      <span class="name" id="file-name"></span>
+      <span class="size" id="file-size"></span>
+      <span class="remove" id="remove-file" title="Remove">✕</span>
+    </div>
+
+    <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="summarize-btn" disabled>
+        Summarize
+      </button>
+    </div>
+
+    <p id="status-line"></p>
+  </div>
+
+  <div class="card result-card" id="result-card">
+    <div class="result-header">
+      <h2>Summary</h2>
+      <button id="copy-btn">Copy</button>
+    </div>
+    <pre id="output"></pre>
+    <div class="usage" id="usage-line"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
