@@ -14,6 +14,7 @@ import os
 from collections.abc import AsyncGenerator
 
 import anthropic
+from files import delete_document
 
 SUMMARIZE_PROMPT = (
     "Read the document at /workspace/doc and produce a structured summary:\n"
@@ -114,6 +115,4 @@ async def stream_summary(file_id: str, filename: str) -> AsyncGenerator[str, Non
     except Exception as exc:
         yield _sse({"type": "error", "message": str(exc)})
     finally:
-        # Clean up the uploaded file regardless of outcome
-        from files import delete_document
         delete_document(file_id)
